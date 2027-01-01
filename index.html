@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#07040d" />
+    <meta name="description" content="Survivor Game — DREAM-E × BVL42. Installez le jeu comme une application depuis Chrome, puis jouez-y depuis votre écran d'accueil, même hors ligne." />
+    <!-- PWA : permet a Chrome de proposer « Installer l'application » / « Creer un raccourci » -->
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Survivor" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <title>Survivor Game — DREAM-E × BVL42</title>
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -11,5 +20,14 @@
     <div id="game"></div>
     <script>window.__ASSET_DIR__ = './';</script>
     <script src="game.js"></script>
+    <script>
+      // Service worker : requis par Chrome pour l'installation en app Web
+      // (et pour jouer hors ligne). Aucune interface ajoutee dans le jeu.
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>
