@@ -1,0 +1,8 @@
+SURVIVOR GAME — DREAM-E × BVL42
+
+Site 100 % statique : copiez tout le contenu de ce dossier à la racine d'un dépôt GitHub,
+puis, quand vous le souhaitez : Settings > Pages > Deploy from a branch.
+Le fichier index.html peut aussi être ouvert directement sur l'ordinateur.
+
+game.js, style.css : le jeu        sprites/ : spritesheets (remplaçables, même grille)
+sounds/ : effets sonores           assets/ : polices
