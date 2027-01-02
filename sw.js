@@ -2,9 +2,14 @@
    Indispensable pour que Chrome propose « Installer l'application » /
    « Créer un raccourci » : manifest valide + service worker avec un
    gestionnaire fetch + icônes 192/512, le tout en HTTPS (GitHub Pages).
-   Faites évoluer CACHE uniquement quand le contenu change de façon
-   incompatible ; les pages sont toujours revalidées depuis le réseau. */
-const CACHE = 'survivor-v2';
+
+   Stratégie v3 : le CODE (html, js, css, manifest) est toujours chargé
+   depuis le réseau d'abord — sinon, après une mise à jour du site, le
+   service worker resservait l'ancien jeu depuis son cache (bug constaté
+   après la fusion de la PR #3 : les nouveaux héros restaient invisibles
+   pour les joueurs ayant déjà visité le site). Les images, polices et
+   sons restent en cache d'abord, revalidés en arrière-plan (hors ligne). */
+const CACHE = 'survivor-v3';
 
 const CORE = [
   './',
@@ -45,21 +50,27 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigations : réseau d'abord, repli sur la page en cache (hors ligne).
-  if (request.mode === 'navigate') {
+  const isCode = /\.(?:js|css|json)$/.test(url.pathname);
+
+  // Navigations et code : réseau d'abord, repli sur le cache (hors ligne).
+  // Une mise à jour du site est donc visible dès le premier chargement.
+  if (request.mode === 'navigate' || isCode) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('index.html', copy));
+          if (response && response.ok) {
+            const copy = response.clone();
+            const key = request.mode === 'navigate' ? 'index.html' : request;
+            caches.open(CACHE).then((cache) => cache.put(key, copy));
+          }
           return response;
         })
-        .catch(() => caches.match('index.html')),
+        .catch(() => caches.match(request, { ignoreSearch: true }).then((hit) => hit || caches.match('index.html'))),
     );
     return;
   }
 
-  // Assets (JS, CSS, polices, sprites, sons) : cache d'abord,
+  // Assets (polices, sprites, sons) : cache d'abord,
   // revalidation en arrière-plan pour les mises à jour suivantes.
   event.respondWith(
     caches.match(request).then((cached) => {
