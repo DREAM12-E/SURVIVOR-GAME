@@ -3,6 +3,7 @@ import { buildHeroSheet, buildMonsterSheet } from './art/sheets.js';
 import { MONSTERS } from './art/monsters.js';
 import { buildGround, buildProp, buildIcon } from './art/world.js';
 import { LOOKS } from './art/hero.js';
+import { portraitImages } from './art/portrait.js';
 import { makeCanvas, radial, tint } from './util.js';
 
 const cache = new Map();
@@ -42,6 +43,10 @@ export async function preload() {
     ...Object.keys(LOOKS).map(async (id) => {
       const img = await load(`${dir}sprites/heroes/${id}.webp`);
       if (img) cache.set('h:' + id, img);
+    }),
+    ...Object.keys(LOOKS).map(async (id) => {
+      const img = await load(`${dir}portraits/${id}.webp`);
+      if (img) portraitImages.set(id, img);
     }),
     ...Object.keys(MONSTERS).map(async (id) => {
       const img = await load(`${dir}sprites/monsters/${id}.webp`);

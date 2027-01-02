@@ -3,14 +3,14 @@
    « Créer un raccourci » : manifest valide + service worker avec un
    gestionnaire fetch + icônes 192/512, le tout en HTTPS (GitHub Pages).
 
-   Stratégie v4 : le CODE (html, js, css, manifest) est toujours chargé
+   Stratégie v5 : le CODE (html, js, css, manifest) est toujours chargé
    depuis le réseau d'abord — sinon, après une mise à jour du site, le
    service worker resservait l'ancien jeu depuis son cache (bug constaté
    après la fusion de la PR #3 : les nouveaux héros restaient invisibles
    pour les joueurs ayant déjà visité le site). Les images, polices et
    sons restent en cache d'abord, revalidés en arrière-plan (hors ligne).
-   v4 : re-precache après le correctif du portrait (cache2) de la PR #5. */
-const CACHE = 'survivor-v4';
+   v5 : portraits envoyés (dossier portraits/), re-precache après la PR #5. */
+const CACHE = 'survivor-v5';
 
 const CORE = [
   './',

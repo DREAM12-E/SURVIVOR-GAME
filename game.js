@@ -1929,6 +1929,10 @@
         const img2 = await load2(`${dir}sprites/heroes/${id}.webp`);
         if (img2) cache.set("h:" + id, img2);
       }),
+      ...Object.keys(LOOKS).map(async (id) => {
+        const img2 = await load2(`${dir}portraits/${id}.webp`);
+        if (img2) portraitImages.set(id, img2);
+      }),
       ...Object.keys(MONSTERS).map(async (id) => {
         const img2 = await load2(`${dir}sprites/monsters/${id}.webp`);
         if (!img2) return;
@@ -3925,6 +3929,7 @@
 
   // src/game/art/portrait.js
 var cache2 = {};
+var portraitImages = new Map();
 const BACKGROUNDS = {
   bvl42: { sky: ['#38102a', '#12061a'], glow: '#e0193c', far: '#33103e', near: '#0d0616', emblem: 'moon', tag: 'BVL42' },
   dreame: { sky: ['#43177e', '#150826'], glow: '#a24bff', far: '#2c1254', near: '#0d0616', emblem: 'crown', tag: 'DREAM-E', pillars: true },
@@ -3995,6 +4000,13 @@ function portrait(id) {
   const W = 440, H = 300;
   const out = makeCanvas(W, H);
   const x = out.getContext('2d');
+
+  const custom = portraitImages.get(id);
+  if (custom) {
+    x.drawImage(custom, 0, 0, W, H);
+    cache2[id] = out;
+    return out;
+  }
 
   // ciel propre au personnage
   x.fillStyle = linear(x, 0, 0, 0, H, [0, B.sky[0], 1, B.sky[1]]);
