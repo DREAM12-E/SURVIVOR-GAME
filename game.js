@@ -3924,6 +3924,7 @@
   }
 
   // src/game/art/portrait.js
+var cache2 = {};
 const BACKGROUNDS = {
   bvl42: { sky: ['#38102a', '#12061a'], glow: '#e0193c', far: '#33103e', near: '#0d0616', emblem: 'moon', tag: 'BVL42' },
   dreame: { sky: ['#43177e', '#150826'], glow: '#a24bff', far: '#2c1254', near: '#0d0616', emblem: 'crown', tag: 'DREAM-E', pillars: true },
