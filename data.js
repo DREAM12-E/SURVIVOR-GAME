@@ -9,7 +9,7 @@ export const ROSTER = [
   { id: 'kai_neon', name: 'KAI Néon', type: 'skin', price: 900, weapon: 'ricochet', color: '#3dffd0', hp: 100, speed: 200, dmg: 1.02, cd: 0.98, desc: 'Tenue fluo des nuits de la ville.', perk: 'Démarre avec le Disque rebondissant' },
   { id: 'nova_dusk', name: 'NOVA Crépuscule', type: 'skin', price: 1800, weapon: 'laser', color: '#ff9a6b', hp: 95, speed: 205, dmg: 1.12, cd: 0.95, desc: 'Les couleurs du dernier soleil.', perk: 'Démarre avec le Rayon laser' },
   { id: 'rook_obsidian', name: 'ROOK Obsidienne', type: 'skin', price: 2800, weapon: 'blade', color: '#ff5a5a', hp: 160, speed: 178, dmg: 1.08, cd: 1, desc: 'Armure forgée dans la pierre noire.', perk: 'Démarre avec les Lames orbitales' },
-  { id: 'mad', name: 'MAD', type: 'exclusive', price: 0, weapon: 'lightning', color: '#22d0e0', hp: 95, speed: 212, dmg: 1.12, cd: 0.95, desc: 'Chasseur de tempêtes au chapeau cornu. Griffes d’éclairs jaune et cyan.', perk: '+12 % dégâts · très rapide' },
+  { id: 'mad', name: 'MꞤÐ', type: 'exclusive', price: 0, weapon: 'lightning', color: '#22d0e0', hp: 95, speed: 212, dmg: 1.12, cd: 0.95, desc: 'Chasseur de tempêtes au chapeau cornu. Griffes d’éclairs jaune et cyan.', perk: '+12 % dégâts · très rapide' },
   { id: 'kcoe', name: 'K-CØE', type: 'exclusive', price: 0, weapon: 'slash', color: '#a855f7', hp: 105, speed: 192, dmg: 1.08, cd: 0.88, desc: 'Fantôme violet au halo brisé. Croissants de vide pourpre.', perk: '-12 % recharge · +8 % dégâts' },
 ];
 export const rosterById = Object.fromEntries(ROSTER.map((r) => [r.id, r]));

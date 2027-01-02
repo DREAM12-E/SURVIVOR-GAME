@@ -14,7 +14,7 @@ const BACKGROUNDS = {
   kai_neon: { sky: ['#470b57', '#0a0618'], glow: '#3dffd0', far: '#221046', near: '#08040f', emblem: 'disc', tag: 'NEON' },
   nova_dusk: { sky: ['#93304e', '#1c0d24'], glow: '#ff9a6b', far: '#4a1a30', near: '#120818', emblem: 'sun', tag: 'DUSK', sun: '#ffb63b' },
   rook_obsidian: { sky: ['#570d14', '#12060a'], glow: '#ff5a5a', far: '#2e0d16', near: '#0d0508', emblem: 'shield', tag: 'OBSIDIENNE', cracks: true },
-  mad: { sky: ['#083844', '#050914'], glow: '#19d3e6', far: '#0b2638', near: '#04070f', emblem: 'bolt', tag: 'MAD', storm: true },
+  mad: { sky: ['#083844', '#050914'], glow: '#19d3e6', far: '#0b2638', near: '#04070f', emblem: 'bolt', tag: 'MꞤÐ', storm: true },
   kcoe: { sky: ['#471a7e', '#0d061a'], glow: '#8b3dff', far: '#261146', near: '#08040f', emblem: 'zero', tag: 'K-CØE' },
 };
 
@@ -124,7 +124,7 @@ export function portrait(id) {
     }
   }
 
-  // orage (MAD) : nuages, pluie et éclairs
+  // orage (MꞤÐ) : nuages, pluie et éclairs
   if (B.storm) {
     x.globalAlpha = 0.5; x.fillStyle = '#02040a';
     for (const [cx2, cy2, cr] of [[70, 22, 62], [220, 8, 80], [380, 26, 66]]) {

@@ -120,7 +120,7 @@
     { id: "kai_neon", name: "KAI Néon", type: "skin", price: 900, weapon: "ricochet", color: "#3dffd0", hp: 100, speed: 200, dmg: 1.02, cd: 0.98, desc: "Tenue fluo des nuits de la ville.", perk: "Démarre avec le Disque rebondissant" },
     { id: "nova_dusk", name: "NOVA Crépuscule", type: "skin", price: 1800, weapon: "laser", color: "#ff9a6b", hp: 95, speed: 205, dmg: 1.12, cd: 0.95, desc: "Les couleurs du dernier soleil.", perk: "Démarre avec le Rayon laser" },
     { id: "rook_obsidian", name: "ROOK Obsidienne", type: "skin", price: 2800, weapon: "blade", color: "#ff5a5a", hp: 160, speed: 178, dmg: 1.08, cd: 1, desc: "Armure forgée dans la pierre noire.", perk: "Démarre avec les Lames orbitales" },
-    { id: "mad", name: "MAD", type: "exclusive", price: 0, weapon: "lightning", color: "#22d0e0", hp: 95, speed: 212, dmg: 1.12, cd: 0.95, desc: "Chasseur de tempêtes au chapeau cornu. Griffes d’éclairs jaune et cyan.", perk: "+12 % dégâts · très rapide" },
+    { id: "mad", name: "MꞤÐ", type: "exclusive", price: 0, weapon: "lightning", color: "#22d0e0", hp: 95, speed: 212, dmg: 1.12, cd: 0.95, desc: "Chasseur de tempêtes au chapeau cornu. Griffes d’éclairs jaune et cyan.", perk: "+12 % dégâts · très rapide" },
     { id: "kcoe", name: "K-CØE", type: "exclusive", price: 0, weapon: "slash", color: "#a855f7", hp: 105, speed: 192, dmg: 1.08, cd: 0.88, desc: "Fantôme violet au halo brisé. Croissants de vide pourpre.", perk: "-12 % recharge · +8 % dégâts" }
   ];
   var rosterById = Object.fromEntries(ROSTER.map((r) => [r.id, r]));
@@ -3933,7 +3933,7 @@ const BACKGROUNDS = {
   kai_neon: { sky: ['#470b57', '#0a0618'], glow: '#3dffd0', far: '#221046', near: '#08040f', emblem: 'disc', tag: 'NEON' },
   nova_dusk: { sky: ['#93304e', '#1c0d24'], glow: '#ff9a6b', far: '#4a1a30', near: '#120818', emblem: 'sun', tag: 'DUSK', sun: '#ffb63b' },
   rook_obsidian: { sky: ['#570d14', '#12060a'], glow: '#ff5a5a', far: '#2e0d16', near: '#0d0508', emblem: 'shield', tag: 'OBSIDIENNE', cracks: true },
-  mad: { sky: ['#083844', '#050914'], glow: '#19d3e6', far: '#0b2638', near: '#04070f', emblem: 'bolt', tag: 'MAD', storm: true },
+  mad: { sky: ['#083844', '#050914'], glow: '#19d3e6', far: '#0b2638', near: '#04070f', emblem: 'bolt', tag: 'MꞤÐ', storm: true },
   kcoe: { sky: ['#471a7e', '#0d061a'], glow: '#8b3dff', far: '#261146', near: '#08040f', emblem: 'zero', tag: 'K-CØE' },
 };
 
@@ -4043,7 +4043,7 @@ function portrait(id) {
     }
   }
 
-  // orage (MAD) : nuages, pluie et éclairs
+  // orage (MꞤÐ) : nuages, pluie et éclairs
   if (B.storm) {
     x.globalAlpha = 0.5; x.fillStyle = '#02040a';
     for (const [cx2, cy2, cr] of [[70, 22, 62], [220, 8, 80], [380, 26, 66]]) {

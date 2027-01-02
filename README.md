@@ -39,13 +39,13 @@ python3 -m http.server 8000
 
 ## 🦸 Personnages
 
-10 héros dans la collection, dont **MAD** (chapeau cornu à lunettes, éclairs
+10 héros dans la collection, dont **MꞤÐ** (chapeau cornu à lunettes, éclairs
 jaune/cyan — arme Éclairs) et **K-CØE** (halo brisé, long manteau violet —
 arme Croissant), tous deux exclusifs et offerts dès le départ.
 
 Dans la collection, touchez un personnage : le portrait en haut de sa fiche
 a désormais un **décor propre à chacun** (ciel, ville ou piliers, emblème
-lumineux, nom en graffiti, et effets dédiés — orage et éclairs pour MAD,
+lumineux, nom en graffiti, et effets dédiés — orage et éclairs pour MꞤÐ,
 fissures incandescentes pour ROOK Obsidienne, soleil couchant pour
 NOVA Crépuscule…), aux couleurs du héros sélectionné.
 
