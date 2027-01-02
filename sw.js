@@ -4,7 +4,7 @@
    gestionnaire fetch + icônes 192/512, le tout en HTTPS (GitHub Pages).
    Faites évoluer CACHE uniquement quand le contenu change de façon
    incompatible ; les pages sont toujours revalidées depuis le réseau. */
-const CACHE = 'survivor-v1';
+const CACHE = 'survivor-v2';
 
 const CORE = [
   './',

@@ -1509,3 +1509,19 @@ h3 {
 }
 
 #game { width: 100%; height: 100%; }
+
+/* Collection : le fond du portrait (en haut) est aux couleurs du personnage
+   sélectionné (halo, liseré et vignettage assortis à --c). */
+.detail {
+  box-shadow: 0 0 26px color-mix(in srgb, var(--c) 30%, transparent);
+}
+.art {
+  border-bottom: 3px solid var(--c);
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, transparent 52%, rgba(0, 0, 0, 0.42));
+}
