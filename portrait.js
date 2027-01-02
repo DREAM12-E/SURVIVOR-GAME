@@ -5,6 +5,10 @@ import { drawHero, LOOKS } from './hero.js';
 
 const cache = {};
 
+// Illustrations envoyées pour les personnages : portraits/<id>.webp, si le fichier
+// existe, il remplace le portrait dessiné par le code (voir preload dans assets.js).
+export const portraitImages = new Map();
+
 const BACKGROUNDS = {
   bvl42: { sky: ['#38102a', '#12061a'], glow: '#e0193c', far: '#33103e', near: '#0d0616', emblem: 'moon', tag: 'BVL42' },
   dreame: { sky: ['#43177e', '#150826'], glow: '#a24bff', far: '#2c1254', near: '#0d0616', emblem: 'crown', tag: 'DREAM-E', pillars: true },
@@ -75,6 +79,13 @@ export function portrait(id) {
   const W = 440, H = 300;
   const out = makeCanvas(W, H);
   const x = out.getContext('2d');
+
+  const custom = portraitImages.get(id);
+  if (custom) {
+    x.drawImage(custom, 0, 0, W, H);
+    cache[id] = out;
+    return out;
+  }
 
   // ciel propre au personnage
   x.fillStyle = linear(x, 0, 0, 0, H, [0, B.sky[0], 1, B.sky[1]]);

@@ -47,7 +47,10 @@ Dans la collection, touchez un personnage : le portrait en haut de sa fiche
 a désormais un **décor propre à chacun** (ciel, ville ou piliers, emblème
 lumineux, nom en graffiti, et effets dédiés — orage et éclairs pour MꞤÐ,
 fissures incandescentes pour ROOK Obsidienne, soleil couchant pour
-NOVA Crépuscule…), aux couleurs du héros sélectionné.
+NOVA Crépuscule…), aux couleurs du héros sélectionné. Pour MꞤÐ, le portrait
+dessiné est remplacé par l'illustration envoyée (`portraits/mad.webp`) :
+tout héros ayant un fichier `portraits/<personnage>.webp` (880×600) verra
+cette image dans le cadre du haut, à la place du portrait généré.
 
 ## Arborescence du site statique
 
@@ -58,6 +61,7 @@ style.css           styles + polices
 assets/             polices (.woff2, référencées par style.css)
 sprites/heroes/     spritesheets des héros (.webp)
 sprites/monsters/   spritesheets des monstres et boss (.webp)
+portraits/          illustrations envoyées pour le cadre du haut de la Collection (.webp)
 sounds/             effets sonores (.wav)
 manifest.json       manifeste PWA (installation Chrome : nom, icônes, affichage)
 sw.js               service worker (requis pour l'installation + mode hors ligne)
