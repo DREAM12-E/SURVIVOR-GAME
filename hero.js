@@ -27,6 +27,16 @@ export const LOOKS = {
     top: '#b9852f', topHi: '#edbf5d', graffiti: '#fff0bd', pants: '#463528', pantsMark: '#b9852f', shoe: '#8a6227', shoeDark: '#3c2a17',
     eye: '#2c1a10', style: 'short', scarf: '#c5302d', armor: true, rim: '#ffe2a0', accent: '#ffcf5a',
   },
+  mad: {
+    skin: '#d7e8e4', skinShade: '#a8c8c2', hair: '#7d8db3', hairHi: '#aab8d9', streak: '#19d3e6', streak2: '#ffd23b',
+    top: '#131a2e', topHi: '#263254', graffiti: '#ffd23b', pants: '#10141f', pantsMark: '#19d3e6', shoe: '#e8f2f5', shoeDark: '#19d3e6',
+    eye: '#ffd23b', hat: 'wide', style: 'wild', rim: '#ffe45e', accent: '#19d3e6',
+  },
+  kcoe: {
+    skin: '#ece5fb', skinShade: '#c3b4e6', hair: '#8d6fd6', hairHi: '#c4aef5', streak: '#e9e2ff', streak2: '#6d28d9',
+    top: '#d9d0ee', topHi: '#f2edff', graffiti: '#6d28d9', pants: '#2a1e40', pantsMark: '#a78bfa', shoe: '#241735', shoeDark: '#8b5cf6',
+    eye: '#7c3aed', halo: '#9a5cff', collar: true, style: 'long', rim: '#c4aef5', accent: '#8b3dff',
+  },
 };
 LOOKS.kai_neon = { ...LOOKS.kai, hair: '#ec3f93', hairHi: '#ff86c2', streak: '#ff9fd0', streak2: '#a81c66', top: '#191c2c', topHi: '#2c3252', graffiti: '#3dffd0', headphones: '#3dffd0', shoeDark: '#3dffd0', rim: '#8dffe6', accent: '#3dffd0' };
 LOOKS.nova_dusk = { ...LOOKS.nova, hair: '#ff8f8f', hairHi: '#ffd0c4', streak: '#e0527a', streak2: '#ffe3d6', top: '#3a2348', topHi: '#5d3a73', graffiti: '#ff9a6b', pantsMark: '#ff9a6b', shoeDark: '#ff9a6b', eye: '#a8325a', rim: '#ffc2ae', accent: '#ff9a6b' };
@@ -301,6 +311,57 @@ function accessories(ctx, L, dir) {
     for (const x of xs) {
       ellipse(ctx, x, HEAD_Y + 1, 6, 8.5, '#262a3a', 2);
       ellipse(ctx, x, HEAD_Y + 1, 3, 5, L.headphones, 0);
+    }
+  }
+  if (L.collar && dir !== 'up') {
+    // col montant du manteau (sans motif)
+    if (dir === 'side') poly(ctx, [-13, -42, 3, -43, 18, -40, 14, -29, 1, -27, -11, -30]);
+    else poly(ctx, [-18, -42, -7, -44, 7, -44, 18, -42, 15, -28, 0, -25, -15, -28]);
+    paint(ctx, linear(ctx, 0, -44, 0, -26, [0, L.topHi, 1, L.top]), 2);
+    line(ctx, dir === 'side' ? [-9, -34, 13, -33] : [-14, -33, 14, -33], L.graffiti, 2);
+  }
+  if (L.halo) {
+    ctx.save();
+    ctx.translate(dir === 'side' ? -3 : 1, HEAD_Y - 45);
+    ctx.rotate(dir === 'side' ? -0.24 : -0.13);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 17, 5.2, 0, 0, TAU);
+    ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.lineWidth = 2.6; ctx.strokeStyle = L.halo; ctx.stroke();
+    // éclat détaché : le halo est brisé
+    ctx.beginPath();
+    ctx.ellipse(17, -6, 4.5, 1.6, -0.5, 0, TAU);
+    ctx.lineWidth = 3; ctx.strokeStyle = L.halo; ctx.stroke();
+    ctx.restore();
+  }
+  if (L.hat === 'wide') {
+    const hatCol = '#141b30', hatHi = '#263254';
+    const ox = dir === 'side' ? 2 : 0;
+    // cornes turquoise
+    lock(ctx, ox - 15, HEAD_Y - 28, ox - 25, HEAD_Y - 50, 6.5, -7, L.streak, 1.6);
+    if (dir !== 'side') lock(ctx, ox + 15, HEAD_Y - 28, ox + 25, HEAD_Y - 50, 6.5, 7, L.streak, 1.6);
+    // bord large + calotte
+    ellipse(ctx, ox, HEAD_Y - 19, dir === 'side' ? 27 : 32, 7, hatCol, 2, dir === 'side' ? -0.06 : -0.03);
+    ctx.beginPath();
+    ctx.moveTo(ox - 19, HEAD_Y - 20);
+    ctx.quadraticCurveTo(ox - 17, HEAD_Y - 42, ox, HEAD_Y - 43);
+    ctx.quadraticCurveTo(ox + 17, HEAD_Y - 42, ox + 19, HEAD_Y - 20);
+    ctx.closePath();
+    paint(ctx, linear(ctx, ox - 19, HEAD_Y - 43, ox + 19, HEAD_Y - 20, [0, hatHi, 1, hatCol]), 2);
+    line(ctx, [ox - 19, HEAD_Y - 24, ox + 19, HEAD_Y - 24], L.streak, 2.4);
+    if (dir === 'down') {
+      // lunettes à verres bleus
+      line(ctx, [ox - 18, HEAD_Y - 27, ox + 18, HEAD_Y - 27], '#0d1220', 4);
+      for (const gx of [-9, 9]) {
+        ellipse(ctx, ox + gx, HEAD_Y - 27, 5.2, 5.2, '#35b6ff', 2);
+        ellipse(ctx, ox + gx - 1.8, HEAD_Y - 29, 1.5, 1.5, '#dff7ff', 0);
+      }
+      // petit éclair jaune accroché au bord
+      poly(ctx, [ox + 20, HEAD_Y - 13, ox + 14, HEAD_Y - 4, ox + 19, HEAD_Y - 4, ox + 12, HEAD_Y + 4]);
+      paint(ctx, L.streak2, 1.2);
+    } else if (dir === 'side') {
+      ellipse(ctx, ox + 6, HEAD_Y - 27, 5.2, 5.2, '#35b6ff', 2);
+      ellipse(ctx, ox + 4.2, HEAD_Y - 29, 1.5, 1.5, '#dff7ff', 0);
     }
   }
 }
